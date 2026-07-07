@@ -1,24 +1,21 @@
 # Prueba-Metodos-CRUD-06-07-2026
 
-
-from flask import Flask, jsonify, request
-import psycopg2-binary
-
-app = Flask(_name_)
-
-conexion = psycopg2.connect(
+    from flask import Flask, jsonify, request
+    import psycopg2-binary
+    app = Flask(_name_)
+    conexion = psycopg2.connect(
     host="localhost",
     database="inventario",   
     user="postgres",        
     password="12345",     
     port="5432"
-)
-
-print("Conexión exitosa a la base de datos 'inventario'")
+    )
+    print("Conexión exitosa a la base de datos 'inventario'")
 
 
 @app.route('/productos', methods=['GET'])
-def obtener_productos():
+    
+    def obtener_productos():
     cursor = conexion.cursor()
 
     cursor.execute(
@@ -44,7 +41,8 @@ def obtener_productos():
 
 
 @app.route('/productos/<int:id>', methods=['GET'])
-def obtener_producto(id):
+    
+    def obtener_producto(id):
     cursor = conexion.cursor()
 
     cursor.execute(
@@ -68,10 +66,9 @@ def obtener_producto(id):
     }), 404
 
 
-
-
 @app.route('/productos', methods=['POST'])
-def crear_producto():
+    
+    def crear_producto():
     datos = request.get_json()
     cursor = conexion.cursor()
 
@@ -98,7 +95,8 @@ def crear_producto():
 
 
 @app.route('/productos/<int:id>', methods=['PUT'])
-def actualizar_producto(id):
+    
+    def actualizar_producto(id):
     datos = request.get_json()
     cursor = conexion.cursor()
 
@@ -116,7 +114,8 @@ def actualizar_producto(id):
 
 
 @app.route('/productos/<int:id>', methods=['DELETE'])
-def eliminar_producto(id):
+    
+    def eliminar_producto(id):
     cursor = conexion.cursor()
 
     cursor.execute(
@@ -131,6 +130,5 @@ def eliminar_producto(id):
         'mensaje': 'Producto eliminado correctamente'
     })
 
-
-if _name_ == '_main_':
-    app.run(debug=True)
+    if _name_ == '_main_':
+    app.run(debug=True)****
